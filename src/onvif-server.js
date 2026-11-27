@@ -416,6 +416,7 @@ class OnvifServer {
                                         </wsa:EndpointReference>
                                         <d:Types>dn:NetworkVideoTransmitter</d:Types>
                                         <d:Scopes>
+                                            onvif://www.onvif.org/Profile/Streaming
                                             onvif://www.onvif.org/type/video_encoder
                                             onvif://www.onvif.org/type/ptz
                                             onvif://www.onvif.org/hardware/Onvif
