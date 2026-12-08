@@ -421,6 +421,7 @@ class OnvifServer {
                                             onvif://www.onvif.org/hardware/Onvif
                                             onvif://www.onvif.org/name/Cardinal
                                             onvif://www.onvif.org/location/
+                                            ${this.config.macScope ? `onvif://www.onvif.org/MacAddress/${this.config.mac}` : ''}
                                         </d:Scopes>
                                         <d:XAddrs>http://${this.config.hostname}:${this.config.ports.server}/onvif/device_service</d:XAddrs>
                                         <d:MetadataVersion>1</d:MetadataVersion>
