@@ -422,6 +422,7 @@ class OnvifServer {
                                             onvif://www.onvif.org/hardware/${encodeURIComponent(this.getModel())}
                                             onvif://www.onvif.org/name/${encodeURIComponent(this.config.name)}
                                             onvif://www.onvif.org/location/
+                                            ${this.config.macScope ? `onvif://www.onvif.org/MacAddress/${this.config.mac}` : ''}
                                         </d:Scopes>
                                         <d:XAddrs>http://${this.config.hostname}:${this.config.ports.server}/onvif/device_service</d:XAddrs>
                                         <d:MetadataVersion>1</d:MetadataVersion>
