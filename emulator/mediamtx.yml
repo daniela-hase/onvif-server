@@ -1,0 +1,40 @@
+logLevel: info
+
+authMethod: internal
+# Keep the reader in sync with the credentials in cameras.yaml
+authInternalUsers:
+  - user: any
+    ips: [127.0.0.1/32, ::1/128]
+    permissions:
+      - action: publish
+  - user: admin
+    pass: airserver
+    permissions:
+      - action: read
+
+rtsp: true
+rtspAuthMethods: [basic, digest]
+rtspTransports: [udp, tcp]
+rtspAddress: :8554
+rtpAddress: :8000
+rtcpAddress: :8001
+
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+api: false
+metrics: false
+pprof: false
+playback: false
+
+pathDefaults:
+  runOnInit: ffmpeg -hide_banner -loglevel error -re -stream_loop -1 -i media/$MTX_PATH.mp4 -c copy -f rtsp rtsp://127.0.0.1:$RTSP_PORT/$MTX_PATH
+  runOnInitRestart: true
+
+paths:
+  main:
+  sub:
+  negative-main:
+  negative-sub:

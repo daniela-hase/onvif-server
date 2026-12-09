@@ -269,8 +269,8 @@ class OnvifServer {
                 
                     GetDeviceInformation: (args) => {
                         return {
-                            Manufacturer: 'Onvif',
-                            Model: 'Cardinal',
+                            Manufacturer: this.getManufacturer(),
+                            Model: this.getModel(),
                             FirmwareVersion: '1.0.0',
                             SerialNumber: `${this.config.name.replace(' ', '_')}-0000`,
                             HardwareId: `${this.config.name.replace(' ', '_')}-1001`
@@ -416,11 +416,13 @@ class OnvifServer {
                                         </wsa:EndpointReference>
                                         <d:Types>dn:NetworkVideoTransmitter</d:Types>
                                         <d:Scopes>
+                                            onvif://www.onvif.org/Profile/Streaming
                                             onvif://www.onvif.org/type/video_encoder
                                             onvif://www.onvif.org/type/ptz
-                                            onvif://www.onvif.org/hardware/Onvif
-                                            onvif://www.onvif.org/name/Cardinal
+                                            onvif://www.onvif.org/hardware/${encodeURIComponent(this.getModel())}
+                                            onvif://www.onvif.org/name/${encodeURIComponent(this.config.name)}
                                             onvif://www.onvif.org/location/
+                                            ${this.config.macScope ? `onvif://www.onvif.org/MacAddress/${this.config.mac}` : ''}
                                         </d:Scopes>
                                         <d:XAddrs>http://${this.config.hostname}:${this.config.ports.server}/onvif/device_service</d:XAddrs>
                                         <d:MetadataVersion>1</d:MetadataVersion>
@@ -443,6 +445,14 @@ class OnvifServer {
 
     getHostname() {
         return this.config.hostname;
+    }
+
+    getManufacturer() {
+        return this.config.manufacturer || 'Onvif';
+    }
+
+    getModel() {
+        return this.config.model || 'Cardinal';
     }
 };
 
