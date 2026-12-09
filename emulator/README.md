@@ -71,7 +71,8 @@ Both the SOAP services and RTSP require the username `admin` and the password
 
 - SOAP accepts WS-Security UsernameToken with either PasswordDigest or
   PasswordText. The ONVIF pre-auth methods (GetSystemDateAndTime,
-  GetCapabilities, GetServices and a few more) need no credentials.
+  GetCapabilities, GetServices, GetEndpointReference and a few more) need no
+  credentials.
 - RTSP accepts Basic and Digest authentication. ffmpeg on localhost may
   publish without credentials.
 - Removing `username` from `cameras.yaml` turns off SOAP authentication.

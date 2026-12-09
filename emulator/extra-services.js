@@ -44,6 +44,8 @@ function createDeviceOperations(server, config) {
             ].map((scopeItem) => ({ ScopeDef: 'Fixed', ScopeItem: scopeItem })),
         }),
 
+        GetEndpointReference: () => ({ GUID: `urn:uuid:${config.uuid}` }),
+
         GetHostname: () => ({
             HostnameInformation: { FromDHCP: false, Name: config.name },
         }),
