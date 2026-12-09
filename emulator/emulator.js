@@ -75,6 +75,7 @@ const args = process.argv.slice(2);
 const isDebugEnabled = args.includes('--debug');
 const hasMacScope = args.includes('--mac-scope');
 const hasDistinctMacs = args.includes('--distinct-macs');
+const hasDuplicateUuid = args.includes('--duplicate-uuid');
 
 // A locally administered address of its own for each device, as cameras
 // behind one NAT or port forward have
@@ -99,6 +100,9 @@ process.chdir(onvifServerDir);
 for (const [index, deviceConfig] of config.onvif.entries()) {
     if (hasMacScope)
         deviceConfig.macScope = true;
+    // As firmware with a hardcoded UUID does
+    if (hasDuplicateUuid)
+        deviceConfig.uuid = config.onvif[0].uuid;
     const server = onvifServer.createServer(deviceConfig, logger);
     if (!server.getHostname()) {
         logger.error(`No IPv4 address found for MAC address ${deviceConfig.mac}`);

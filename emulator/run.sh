@@ -3,7 +3,7 @@
 #
 # Starts MediaMTX and the virtual ONVIF devices of cameras.yaml (or the given
 # configuration). Options other than the ones below go to emulator.js, e.g.
-# --debug, --mac-scope or --distinct-macs.
+# --debug, --mac-scope, --distinct-macs or --duplicate-uuid.
 #
 # --drop-after SECONDS makes the cameras drop off the network that long after each
 # start, and come back --down-for SECONDS later (20 by default), in a loop. The

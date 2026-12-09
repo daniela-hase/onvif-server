@@ -36,6 +36,7 @@ address of the interface that the devices should bind to and advertise.
 | `--debug` | Log every SOAP request. |
 | `--mac-scope` | Advertise `onvif://www.onvif.org/MacAddress/<address>` in WS-Discovery and GetScopes (ONVIF Core, Table 8), as many cameras do. Clients may identify devices by it before connecting. `macScope: true` does so for one device. |
 | `--distinct-macs` | Report a locally administered MAC address of its own for each device (the configured one with bit 0x02 set in the first octet and the device's number as the last octet), as cameras behind NAT or a port forward do. The devices still bind to the configured interface. This tells problems with devices on one host apart from problems with devices that share a MAC address. |
+| `--duplicate-uuid` | Give every device the first device's UUID, and so the same WS-Discovery endpoint reference, as firmware with a hardcoded UUID does. |
 | `--drop-after SECONDS` | Kill the servers that long after each start, and start them again `--down-for` seconds (20 by default) later, in a loop. The cameras vanish without a WS-Discovery Bye and RTSP connections break, as with a pulled cable. |
 
 ## Cameras
