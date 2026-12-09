@@ -5,6 +5,7 @@ It takes an existing RTSP Stream and builds a virtual Onvif device for it, so th
 Currently only Onvif Profile S (Live Streaming) is implemented with limited functionality.
 
 The [emulator](emulator/README.md) runs several virtual cameras on one host instead, with streams from local video files, for testing ONVIF clients.
+This emulation is the main purpose of this fork.  All changes to the onvif serving itself are always intended to be pushed upstream.
 
 # Unifi Protect
 Unifi Protect 5.0 introduced support for third party cameras that allow the user to add Onvif compatible cameras to their Unifi Protect system.
