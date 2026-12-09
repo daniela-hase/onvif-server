@@ -1,0 +1,85 @@
+onvif:
+  # The MAC address selects the interface (and so the IPv4 address) that the
+  # device binds to and advertises. Set it to one of your own interfaces, on
+  # every device.
+  - mac: 00:00:00:00:00:00
+    ports:
+      server: 8081
+      rtsp: 8554
+    # name is what people named the camera; some clients show it followed by
+    # manufacturer and model, and treat a name that is just the model as none,
+    # as on the second camera.
+    name: Lobby
+    manufacturer: Acme
+    model: Emulator One
+    # Keep these in sync with the RTSP reader in mediamtx.yml
+    username: admin
+    password: airserver
+    uuid: 6b0c3e4e-2b5c-4f8e-9a51-4c3f0d7e2a01
+    highQuality:
+      rtsp: /main
+      width: 1920
+      height: 1080
+      framerate: 30
+      bitrate: 4096
+      quality: 4
+    lowQuality:
+      rtsp: /sub
+      width: 640
+      height: 360
+      framerate: 30
+      bitrate: 800
+      quality: 1
+  # A second camera on the same interface, streaming the same media
+  - mac: 00:00:00:00:00:00
+    ports:
+      server: 8083
+      rtsp: 8554
+    name: Emulator Two
+    manufacturer: Acme
+    model: Emulator Two
+    # Keep these in sync with the RTSP reader in mediamtx.yml
+    username: admin
+    password: airserver
+    uuid: 3224d6e9-b072-4938-ac3d-36ec1d309b69
+    highQuality:
+      rtsp: /main
+      width: 1920
+      height: 1080
+      framerate: 30
+      bitrate: 4096
+      quality: 4
+    lowQuality:
+      rtsp: /sub
+      width: 640
+      height: 360
+      framerate: 30
+      bitrate: 800
+      quality: 1
+  # A third camera with a stream of its own, in negative, so that a client
+  # mixing up devices that share a MAC address shows the wrong picture
+  - mac: 00:00:00:00:00:00
+    ports:
+      server: 8085
+      rtsp: 8554
+    name: Emulator Three
+    manufacturer: Acme
+    model: Emulator Three
+    # Keep these in sync with the RTSP reader in mediamtx.yml
+    username: admin
+    password: airserver
+    uuid: 9f1d2c7a-5e3b-4a86-b0c4-7d2e8f6a1b53
+    highQuality:
+      rtsp: /negative-main
+      width: 1920
+      height: 1080
+      framerate: 30
+      bitrate: 4096
+      quality: 4
+    lowQuality:
+      rtsp: /negative-sub
+      width: 640
+      height: 360
+      framerate: 30
+      bitrate: 800
+      quality: 1

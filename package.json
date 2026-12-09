@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Onvif Proxy",
   "main": "main.js",
+  "scripts": {
+    "emulator": "node emulator/emulator.js"
+  },
   "license": "MIT",
   "author": {
     "name": "Daniela Hasenbring",
