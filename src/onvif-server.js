@@ -26,6 +26,13 @@ function getIpAddressFromMac(macAddress) {
     return null;
 }
 
+function h264Profile({ h264Profile = 'Main' }) {
+    if (!['Baseline', 'Main', 'Extended', 'High'].includes(h264Profile)) {
+        throw new Error('h264Profile must be Baseline, Main, Extended or High');
+    }
+    return h264Profile;
+}
+
 class OnvifServer {
     constructor(config, logger) {
         this.config = config;
@@ -76,7 +83,7 @@ class OnvifServer {
                     },
                     H264: {
                         GovLength: this.config.highQuality.framerate,
-                        H264Profile: 'Main'
+                        H264Profile: h264Profile(this.config.highQuality)
                     },
                     SessionTimeout: 'PT1000S'
                 }
@@ -118,7 +125,7 @@ class OnvifServer {
                         },
                         H264: {
                             GovLength: this.config.lowQuality.framerate,
-                            H264Profile: 'Main'
+                            H264Profile: h264Profile(this.config.lowQuality)
                         },
                         SessionTimeout: 'PT1000S'
                     }
