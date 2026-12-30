@@ -222,3 +222,9 @@ Unifi Protect also seems to only support h264 video streams at the moment. So en
 [^2]: [Wikipedia: Locally Administered MAC Address](https://en.wikipedia.org/wiki/MAC_address#:~:text=Locally%20administered%20addresses%20are%20distinguished,how%20the%20address%20is%20administered.)
 [^3]: [UUIDv4 Generator](https://www.uuidgenerator.net/)
 [^4]: [Virtual Interfaces with different MAC addresses](https://serverfault.com/questions/682311/virtual-interfaces-with-different-mac-addresses)
+### H.264 profile advertisement
+
+Set `h264Profile` inside `highQuality` or `lowQuality` to match the source
+stream. Supported values are `Baseline`, `Main`, `Extended` and `High`
+(case sensitive). Each stream defaults to `Main` when omitted. This
+setting affects GetProfiles metadata only. It does not transcode video.
