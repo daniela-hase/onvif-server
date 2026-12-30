@@ -1,3 +1,4 @@
+const mediaServices = require('./media-services');
 const soap = require('soap');
 const http = require('http');
 const dgram = require('dgram');
@@ -359,7 +360,7 @@ class OnvifServer {
 
         this.mediaService = soap.listen(this.server, {
             path: '/onvif/media_service', 
-            services: this.onvif,
+            services: mediaServices(this.onvif),
             xml: fs.readFileSync('./wsdl/media_service.wsdl', 'utf8'),
             forceSoap12Headers: true
         });
